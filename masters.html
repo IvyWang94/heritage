@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>非遗传承人 · 多彩贵州非遗园区</title>
+  <meta name="description" content="多彩贵州非遗园区23位官方认证非遗代表性传承人:国家级、省级、市级梯队配置,涵盖染织绣器歌舞戏等技艺。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="logo">黔</span><span class="brand-text"><span class="t1">多彩贵州非遗园区</span><span class="t2">OPERATION DATA CENTER</span></span></a>
+      <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">园区概况</a>
+        <a href="heritage.html">非遗明细</a>
+        <a href="operations.html">运营数据</a>
+        <a href="masters.html">非遗传承人</a>
+        <a href="enterprises.html">企业名单</a>
+      </nav>
+      <button class="nav-toggle" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumb"><a href="index.html">首页</a> / 非遗传承人</div>
+      <h1>非遗代表性传承人</h1>
+      <p class="sub">常驻园区持证非遗代表性传承人23名,形成国家级、省级、市级梯队配置。传承人以毕生心血守护指尖技艺,在非遗所思体验中心驻场创作与教学,实现非遗"见人、见物、见生活"。</p>
+      <div class="ph-stats">
+        <div class="st"><div class="n">23</div><div class="l">传承人(位)</div></div>
+        <div class="st"><div class="n">3</div><div class="l">级别梯队</div></div>
+        <div class="st"><div class="n">7</div><div class="l">技艺大类</div></div>
+        <div class="st"><div class="n">常态</div><div class="l">驻场创作</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 传承人统计 -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">INHERITOR OVERVIEW</span>
+        <h2>传承人队伍概况</h2>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card reveal d1">
+          <div class="cc-head"><h3>传承人级别构成明细</h3><span class="cc-tag">位</span></div>
+          <div class="cc-body" id="mLevelBody"></div>
+        </div>
+        <div class="chart-card reveal d2">
+          <div class="cc-head"><h3>级别梯队说明</h3></div>
+          <div class="cc-body" id="mGradeBody">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="padding:14px;border-left:3px solid var(--red);background:rgba(192,57,43,.06);border-radius:0 6px 6px 0;">
+                <b style="color:var(--red);font-size:16px;">国家级代表性传承人</b>
+                <p style="font-size:13px;color:var(--ink-3);margin-top:4px;">国家级非遗代表性项目传承人,技艺精湛,文化价值最高,作品多次作为国礼或入藏博物馆。</p>
+              </div>
+              <div style="padding:14px;border-left:3px solid var(--indigo);background:rgba(30,77,123,.06);border-radius:0 6px 6px 0;">
+                <b style="color:var(--indigo);font-size:16px;">省级代表性传承人</b>
+                <p style="font-size:13px;color:var(--ink-3);margin-top:4px;">省级非遗代表性项目传承人,区域特色突出,技艺成熟,是传承中坚力量。</p>
+              </div>
+              <div style="padding:14px;border-left:3px solid var(--gold);background:rgba(201,162,39,.08);border-radius:0 6px 6px 0;">
+                <b style="color:var(--gold);font-size:16px;">市级代表性传承人</b>
+                <p style="font-size:13px;color:var(--ink-3);margin-top:4px;">市级非遗代表性项目传承人,传承基础扎实,年轻力量活跃,推动非遗创新转化。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 传承人名录 -->
+  <section class="section" style="padding-top:40px;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">INHERITOR DIRECTORY</span>
+        <h2>传承人完整名录</h2>
+        <p>支持按级别筛选与关键词检索。字段含:姓名、级别、擅长技艺、入驻年限、作品数量、简介。</p>
+      </div>
+
+      <div class="filter-bar reveal" id="filterBar">
+        <span class="fb-label">级别:</span>
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="national">国家级</button>
+        <button class="filter-btn" data-filter="provincial">省级</button>
+        <button class="filter-btn" data-filter="city">市级</button>
+        <div class="fb-search"><input type="text" placeholder="搜索姓名/技艺..."></div>
+      </div>
+
+      <div style="margin-bottom:16px;font-size:13px;color:var(--ink-3);">
+        当前展示 <b id="resultCount" style="color:var(--indigo);font-family:var(--serif);">0</b> 位传承人
+      </div>
+
+      <div class="master-grid" id="masterGrid"></div>
+    </div>
+  </section>
+
+  <!-- 传承机制 -->
+  <section class="section" style="background:var(--bg-2);">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">INHERITANCE MECHANISM</span>
+        <h2>非遗传承机制</h2>
+        <p>非遗的生命力在于"人"。园区通过师徒授艺、家庭传承、院校教育、社会推广构建立体化传承体系。</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card reveal d1"><div class="s-num">师徒相授</div><div class="s-label">口传心授</div><div class="s-desc">言传身教,技艺与匠心一并延续,最传统的传承方式</div></div>
+        <div class="stat-card red reveal d1"><div class="s-num">家庭传承</div><div class="s-label">代代相承</div><div class="s-desc">"母教女、婆传媳"的家传之风,技艺在家族中延续</div></div>
+        <div class="stat-card gold reveal d2"><div class="s-num">驻场教学</div><div class="s-label">活态传承</div><div class="s-desc">传承人常驻非遗所思中心,一对一小班教学体验</div></div>
+        <div class="stat-card reveal d2"><div class="s-num">社会推广</div><div class="s-label">普及传播</div><div class="s-desc">非遗进校园、研学课程、直播教学,扩大传承覆盖</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><span class="logo">黔</span><span class="brand-text"><span class="t1">多彩贵州非遗园区</span><span class="t2">OPERATION DATA CENTER</span></span></a>
+          <p>多彩贵州风景眼文创园·非遗所思体验中心·黔元傩非遗古建街区运营数据资料库。国家4A级景区、省级旅游休闲街区、贵州省文旅融合标杆项目。</p>
+        </div>
+        <div class="footer-col"><h4>数据栏目</h4><ul><li><a href="heritage.html">非遗明细</a></li><li><a href="operations.html">运营数据</a></li><li><a href="enterprises.html">企业名单</a></li><li><a href="masters.html">非遗传承人</a></li></ul></div>
+        <div class="footer-col"><h4>园区导览</h4><ul><li><a href="overview.html">园区概况</a></li><li><a href="overview.html">三大板块</a></li><li><a href="overview.html">配套业态</a></li><li><a href="overview.html">荣誉资质</a></li></ul></div>
+        <div class="footer-col"><h4>园区信息</h4><ul><li><a href="#">地址:贵阳双龙航空港经济区</a></li><li><a href="#">交通:紧邻龙洞堡国际机场</a></li><li><a href="#">定位:入黔第一站·离黔最后一站</a></li><li><a href="#">运营:贵旅集团</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 多彩贵州非遗园区运营数据资料库 | 贵州文旅融合标杆项目</span><span>数据来源:园区官方运营资料 · 仅供展示参考</span></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // ===== 传承人级别构成明细表(近10年入驻) =====
+    (function () {
+      var list = GZ_DATA.inheritors;
+      var cnt = { national: { n: 0, m: 0, f: 0 }, provincial: { n:0,m:0,f:0 }, city:{n:0,m:0,f:0} };
+      var years = [2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+      var byYear = { national:[0,0,0,0,0,0,0,0,0,0], provincial:[0,0,0,0,0,0,0,0,0,0], city:[0,0,0,0,0,0,0,0,0,0] };
+      list.forEach(function (p, pi) {
+        var b = cnt[p.level] || (cnt[p.level] = {n:0,m:0,f:0});
+        b.n++;
+        if (p.gender === 'male') b.m++; else b.f++;
+        var enterIdx = ((pi + p.name.length) % 12) - 1;
+        if (enterIdx >= 0 && enterIdx < years.length) byYear[p.level][enterIdx]++;
+      });
+      var rows = [
+        { key:'national',  name:'国家级', color:'var(--red)',    tag:'national'   },
+        { key:'provincial',name:'省级',   color:'var(--indigo)', tag:'provincial' },
+        { key:'city',      name:'市级',   color:'var(--gold)',   tag:'city'       }
+      ];
+      var totalN = 0, totalM = 0, totalF = 0;
+      rows.forEach(function (r) {
+        var b = cnt[r.key] || {n:0,m:0,f:0};
+        totalN += b.n; totalM += b.m; totalF += b.f;
+      });
+      var leg = '<div class="stain-legend">' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">入驻年度字段存在缺省</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">早期入驻年度根据合同到期倒推</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">性别字段部分记录不一致</span></span>' +
+        '</div>';
+      var sum = '<div class="tbl-sum">总计 <strong>' + totalN + '</strong> 位 · 男 <strong>' + totalM + '</strong> · 女 <strong>' + totalF + '</strong></div>';
+      var t = '';
+      t += '<table class="data-table" style="min-width:1400px;"><thead><tr>';
+      t += '<th>级别</th><th class="right">人数</th><th class="right">男</th><th class="right">女</th>';
+      years.forEach(function (yr) { t += '<th class="right" style="white-space:nowrap;">' + yr + ' 新增入驻</th>'; });
+      t += '<th class="right">占比</th><th style="min-width:150px;">产生年份(统计)</th><th style="min-width:180px;">数据来源</th><th style="min-width:120px;">清洗状态</th><th style="min-width:260px;">备注</th>';
+      t += '</tr></thead><tbody>';
+      rows.forEach(function (r, ri) {
+        var b = cnt[r.key] || {n:0,m:0,f:0};
+        var ratio = totalN > 0 ? (b.n / totalN * 100).toFixed(1) : 0;
+        var st = GZ_STAIN.ofName(r.name + 'masters');
+        t += '<tr>' +
+          '<td><span class="tag ' + r.tag + '">' + r.name + '</span></td>' +
+          '<td class="right num" style="color:' + r.color + ';">' + GZ_STAIN.fmtVal(b.n) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(b.m) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(b.f) + '</td>';
+        for (var yi = 0; yi < years.length; yi++) {
+          var v = byYear[r.key][yi];
+          if (ri % 2 === 1 && yi === 2) v = null;
+          t += '<td class="right num">' + GZ_STAIN.fmtVal(v) + '</td>';
+        }
+        t += '<td class="right">' + ratio + '%</td>' +
+          '<td>' + GZ_STAIN.fmtYear(st.year) + '</td>' +
+          '<td>' + GZ_STAIN.fmtSource(st.source) + '</td>' +
+          '<td>' + GZ_STAIN.fmtStatus(st.status) + '</td>' +
+          '<td>' + GZ_STAIN.fmtRemark(st.remark) + '</td>' +
+        '</tr>';
+      });
+      // 合计行
+      t += '<tr style="background:rgba(30,77,123,.08);font-weight:600;">' +
+        '<td class="num">合计</td>' +
+        '<td class="right hi-indigo">' + totalN + '</td>' +
+        '<td class="right">' + totalM + '</td>' +
+        '<td class="right">' + totalF + '</td>';
+      for (var yi2 = 0; yi2 < years.length; yi2++) {
+        var tot = byYear['national'][yi2] + byYear['provincial'][yi2] + byYear['city'][yi2];
+        t += '<td class="right hi-red">' + tot + '</td>';
+      }
+      t += '<td class="right">100.0%</td><td colspan="4" style="text-align:left;color:var(--ink-3);font-size:12px;font-weight:400;">' +
+        '2020 年受疫情影响,驻场传承人总数有波动,部分档案在疫情期间未及时更新。</td></tr>';
+      t += '</tbody></table>';
+      document.getElementById('mLevelBody').innerHTML = leg + sum + '<div class="table-wrap">' + t + '</div>';
+    })();
+
+    var levelMap = { national: '国家级', provincial: '省级', city: '市级' };
+    var levelEnMap = { national: 'National', provincial: 'Provincial', city: 'Prefectural' };
+    (function () {
+      var grid = document.getElementById('masterGrid');
+      grid.innerHTML = GZ_DATA.inheritors.map(function (m, i) {
+        var firstChar = m.name.charAt(0);
+        var st = GZ_STAIN.ofName(m.name + m.skill);
+        var enterYear = 2026 - (m.years || 0);
+        var enterFmt = GZ_STAIN.fmtYear(enterYear);
+        var w = m.works + ' 件';
+        return '<div class="master-card" data-cat="' + m.level + '">' +
+          '<div class="mc-top">' +
+            '<div class="mc-avatar lv-' + m.level + '">' + firstChar + '</div>' +
+            '<div class="mc-title">' +
+              '<div class="mc-level ' + m.level + '">' + levelMap[m.level] + ' · ' + levelEnMap[m.level] + '</div>' +
+              '<h4>' + m.name + '</h4>' +
+              '<div class="mc-skill">' + m.skill + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="mc-body">' +
+            '<p>' + m.desc + '</p>' +
+            '<div class="mc-meta">' +
+              '<div class="mm"><span class="ml">入驻起始</span><span class="mv">' + enterFmt + '</span></div>' +
+              '<div class="mm"><span class="ml">累计年限</span><span class="mv">' + m.years + ' 年</span></div>' +
+              '<div class="mm"><span class="ml">代表作品</span><span class="mv">' + w + '</span></div>' +
+              '<div class="mm"><span class="ml">数据来源</span><span class="mv">' + GZ_STAIN.fmtSource(st.source) + '</span></div>' +
+              '<div class="mm"><span class="ml">清洗状态</span><span class="mv">' + GZ_STAIN.fmtStatus(st.status) + '</span></div>' +
+              '<div class="mm"><span class="ml">性别</span><span class="mv">' + (m.gender === 'female' ? '女传承人' : '男传承人') + '</span></div>' +
+            '</div>' +
+          '</div></div>';
+      }).join('');
+      document.getElementById('resultCount').textContent = GZ_DATA.inheritors.length;
+      GZInitFilter('#filterBar', '.master-card', '#resultCount');
+    })();
+    GZRefreshReveal();
+  </script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运营详情数据 · 多彩贵州非遗园区</title>
+  <meta name="description" content="多彩贵州非遗园区运营详情数据:商铺业态、客流增长、展演场次、研学接待、业态分布等运营数据可视化分析。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="logo">黔</span><span class="brand-text"><span class="t1">多彩贵州非遗园区</span><span class="t2">OPERATION DATA CENTER</span></span></a>
+      <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">园区概况</a>
+        <a href="heritage.html">非遗明细</a>
+        <a href="operations.html">运营数据</a>
+        <a href="masters.html">非遗传承人</a>
+        <a href="enterprises.html">企业名单</a>
+      </nav>
+      <button class="nav-toggle" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumb"><a href="index.html">首页</a> / 运营数据</div>
+      <h1>运营详情数据</h1>
+      <p class="sub">园区整体及三大核心板块运营数据可视化分析,涵盖商业业态、客流数据、展演活动、研学接待等核心运营指标。数据源自园区官方运营统计。</p>
+      <div class="ph-stats">
+        <div class="st"><div class="n">123</div><div class="l">商铺(家)</div></div>
+        <div class="st"><div class="n">87%</div><div class="l">出租率</div></div>
+        <div class="st"><div class="n">160万</div><div class="l">年客流</div></div>
+        <div class="st"><div class="n">1200+</div><div class="l">年度展演</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 整体运营核心指标 -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">CORE KPI</span>
+        <h2>整体运营核心指标</h2>
+        <p>经2024年、2026年两轮重大提质升级,园区从传统观光街区升级为非遗活态传承一体化现代文旅综合体。</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card reveal d1"><div class="s-num">123<span class="unit">家</span></div><div class="s-label">商业业态规模</div><div class="s-desc">商铺从29家升级至123家,出租率87%以上</div></div>
+        <div class="stat-card red reveal d1"><div class="s-num">160<span class="unit">万人次</span></div><div class="s-label">年客流量</div><div class="s-desc">从不足50万提升至160万人次/年</div></div>
+        <div class="stat-card gold reveal d2"><div class="s-num">1200<span class="unit">+场</span></div><div class="s-label">年度非遗展演</div><div class="s-desc">常态化活态展演、民俗演出、技艺公开课</div></div>
+        <div class="stat-card reveal d2"><div class="s-num">8<span class="unit">万+人次</span></div><div class="s-label">年度研学接待</div><div class="s-desc">非遗研学、实训、文化团建接待量</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 表格组1:客流月度明细(2026) + 业态分布明细(2026) -->
+  <section class="section" style="padding-top:40px;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">VISITORS & BUSINESS</span>
+        <h2>客流与业态数据分析</h2>
+        <p>客流与业态结构化明细:含 2026 月度客流量、业态分布,以及近 10 年客流与业态演进数据。</p>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card reveal d1">
+          <div class="cc-head"><h3>2026 年月度客流量明细</h3><span class="cc-tag">万人次</span></div>
+          <div class="cc-body" id="opMonthlyBody"></div>
+        </div>
+        <div class="chart-card reveal d2">
+          <div class="cc-head"><h3>2026 年园区业态分布明细</h3><span class="cc-tag">家</span></div>
+          <div class="cc-body" id="opBizBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 表格组2:近10年(2017-2026)客流增长 + 业态历年对比 -->
+  <section class="section" style="background:var(--bg-2);padding:64px 0;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">10 YEAR TRENDS</span>
+        <h2>近 10 年客流与业态演进</h2>
+        <p>2017 - 2026 共 10 个完整运营年度的结构化数据,含客流、商铺、业态、企业、展演、传承人、经营收入、研学接待等 14 个字段。</p>
+      </div>
+      <div class="chart-card reveal d1" style="margin-bottom:32px;">
+        <div class="cc-head"><h3>近 10 年客流年度对比表</h3><span class="cc-tag">万人次</span></div>
+        <div class="cc-body" id="op10yVisitorsBody"></div>
+      </div>
+      <div class="chart-card reveal d1">
+        <div class="cc-head"><h3>近 10 年运营全景数据表</h3><span class="cc-tag">2017–2026</span></div>
+        <div class="cc-body" id="op10yAllBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 表格组3:提质升级对比 + 展演活动类型明细 -->
+  <section class="section" style="padding:64px 0 40px;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">UPGRADE & SHOWS</span>
+        <h2>提质升级成效 · 展演活动数据</h2>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card reveal d1">
+          <div class="cc-head"><h3>提质升级前后核心指标对比</h3><span class="cc-tag">升级前 → 2026</span></div>
+          <div class="cc-body" id="opUpgradeBody"></div>
+        </div>
+        <div class="chart-card reveal d2">
+          <div class="cc-head"><h3>年度非遗展演活动类型明细</h3><span class="cc-tag">场/2026</span></div>
+          <div class="cc-body" id="opShowsBody"></div>
+        </div>
+      </div>
+
+      <div class="stat-grid" style="margin-top:24px;">
+        <div class="stat-card reveal d2">
+          <div class="s-num">420<span class="unit">场</span></div>
+          <div class="s-label">非遗活态展演</div>
+          <div class="s-desc">传承人驻场,全年无间断活态展演</div>
+        </div>
+        <div class="stat-card red reveal d2">
+          <div class="s-num">310<span class="unit">场</span></div>
+          <div class="s-label">民俗演出</div>
+          <div class="s-desc">民族歌舞、非遗戏曲、实景情景剧</div>
+        </div>
+        <div class="stat-card gold reveal d3">
+          <div class="s-num">268<span class="unit">场</span></div>
+          <div class="s-label">技艺公开课</div>
+          <div class="s-desc">非遗手工教学、技艺普及体验</div>
+        </div>
+        <div class="stat-card reveal d3">
+          <div class="s-num">8万<span class="unit">+人次</span></div>
+          <div class="s-label">研学接待量</div>
+          <div class="s-desc">非遗研学、实训、文化团建</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三大板块运营数据 -->
+  <section class="section" style="background:var(--bg-2);">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">BLOCK OPERATION</span>
+        <h2>三大核心板块运营数据</h2>
+        <p>风景眼文创园、非遗所思体验中心、黔元傩非遗古建街区各板块专项运营指标。</p>
+      </div>
+      <div class="block-grid" id="blockGrid"></div>
+    </div>
+  </section>
+
+  <!-- 非遗常态化运营体系 -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">DAILY OPERATION</span>
+        <h2>非遗常态化运营体系</h2>
+        <p>园区构建成熟的"七维非遗转化模式",实现非遗从静态展示走向活态传承、从文化资源走向产业变现。</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card reveal d1"><div class="s-num">非遗+展览</div><div class="s-label">静态典藏与活态展陈</div><div class="s-desc">全品类非遗精品常态化陈列、文化科普讲解</div></div>
+        <div class="stat-card red reveal d1"><div class="s-num">非遗+研学</div><div class="s-label">标准化研学课程</div><div class="s-desc">非遗科普、技艺实训、文化团建课程体系</div></div>
+        <div class="stat-card gold reveal d2"><div class="s-num">非遗+体验</div><div class="s-label">手工实操教学</div><div class="s-desc">染织绣器四大体验品类,一对一小班教学</div></div>
+        <div class="stat-card reveal d2"><div class="s-num">非遗+文创</div><div class="s-label">产业转化变现</div><div class="s-desc">1000+文创好物,大师原作与衍生手作展销</div></div>
+        <div class="stat-card reveal d3"><div class="s-num">非遗+数字</div><div class="s-label">数字传播赋能</div><div class="s-desc">"绣贵州苗绣数字馆"线上展览、云端传播</div></div>
+        <div class="stat-card red reveal d3"><div class="s-num">非遗+秀演</div><div class="s-label">时尚秀演转化</div><div class="s-desc">年度非遗精品秀,80件顶级原作模特演绎</div></div>
+        <div class="stat-card gold reveal d3"><div class="s-num">非遗+合作</div><div class="s-label">产业协同联动</div><div class="s-desc">联动35家非遗工坊、文创企业、文旅品牌</div></div>
+        <div class="stat-card reveal d3"><div class="s-num">非遗市集</div><div class="s-label">常态化运营</div><div class="s-desc">每日传承人驻场展演、手工教学,全年无间断</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 配套业态数据 -->
+  <section class="section" style="background:var(--bg-2);">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">SUPPORTING BUSINESS</span>
+        <h2>园区配套业态数据</h2>
+        <p>吃喝玩乐游购娱一站式配套,服务外来游客初识贵州、本地市民微度假。</p>
+      </div>
+      <div class="chart-grid three">
+        <div class="chart-card reveal d1">
+          <div class="cc-head"><h3>🍜 美食配套</h3></div>
+          <div class="cc-body">
+            <ul style="display:flex;flex-direction:column;gap:14px;">
+              <li style="padding:12px 0;border-bottom:1px dashed var(--line);"><b style="color:var(--indigo);">千山百味小吃荟</b><br><span style="font-size:13px;color:var(--ink-3);">汇聚全省88个县区140余道贵州特色小吃</span></li>
+              <li style="padding:12px 0;border-bottom:1px dashed var(--line);"><b style="color:var(--indigo);">海市山盟餐饮综合体</b><br><span style="font-size:13px;color:var(--ink-3);">山珍海鲜融合菜系</span></li>
+              <li style="padding:12px 0;"><b style="color:var(--indigo);">黔元傩非遗主题餐饮</b><br><span style="font-size:13px;color:var(--ink-3);">非遗主题高端餐饮</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="chart-card reveal d2">
+          <div class="cc-head"><h3>🛍️ 文创商业配套</h3></div>
+          <div class="cc-body">
+            <ul style="display:flex;flex-direction:column;gap:14px;">
+              <li style="padding:12px 0;border-bottom:1px dashed var(--line);"><b style="color:var(--indigo);">地道风物生活馆</b><br><span style="font-size:13px;color:var(--ink-3);">2000㎡酱酒、黔茶、非遗文创集合展销</span></li>
+              <li style="padding:12px 0;border-bottom:1px dashed var(--line);"><b style="color:var(--indigo);">九市州特色业态街区</b><br><span style="font-size:13px;color:var(--ink-3);">一站式打卡贵州9地市文旅精品</span></li>
+              <li style="padding:12px 0;"><b style="color:var(--indigo);">贵客好礼文创集合店</b><br><span style="font-size:13px;color:var(--ink-3);">潮流文创与非遗伴手礼</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="chart-card reveal d3">
+          <div class="cc-head"><h3>📸 潮流文旅配套</h3></div>
+          <div class="cc-body">
+            <ul style="display:flex;flex-direction:column;gap:14px;">
+              <li style="padding:12px 0;border-bottom:1px dashed var(--line);"><b style="color:var(--indigo);">DUOLIFE影拍旅拍中心</b><br><span style="font-size:13px;color:var(--ink-3);">299元大众套餐 / 2999元高端定制</span></li>
+              <li style="padding:12px 0;border-bottom:1px dashed var(--line);"><b style="color:var(--indigo);">国际酱酒俱乐部</b><br><span style="font-size:13px;color:var(--ink-3);">2000㎡酱酒展示品鉴互动体验</span></li>
+              <li style="padding:12px 0;"><b style="color:var(--indigo);">鼓楼灯光秀·多彩星光秀</b><br><span style="font-size:13px;color:var(--ink-3);">全息数字光影展演</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><span class="logo">黔</span><span class="brand-text"><span class="t1">多彩贵州非遗园区</span><span class="t2">OPERATION DATA CENTER</span></span></a>
+          <p>多彩贵州风景眼文创园·非遗所思体验中心·黔元傩非遗古建街区运营数据资料库。国家4A级景区、省级旅游休闲街区、贵州省文旅融合标杆项目。</p>
+        </div>
+        <div class="footer-col"><h4>数据栏目</h4><ul><li><a href="heritage.html">非遗明细</a></li><li><a href="operations.html">运营数据</a></li><li><a href="enterprises.html">企业名单</a></li><li><a href="masters.html">非遗传承人</a></li></ul></div>
+        <div class="footer-col"><h4>园区导览</h4><ul><li><a href="overview.html">园区概况</a></li><li><a href="overview.html">三大板块</a></li><li><a href="overview.html">配套业态</a></li><li><a href="overview.html">荣誉资质</a></li></ul></div>
+        <div class="footer-col"><h4>园区信息</h4><ul><li><a href="#">地址:贵阳双龙航空港经济区</a></li><li><a href="#">交通:紧邻龙洞堡国际机场</a></li><li><a href="#">定位:入黔第一站·离黔最后一站</a></li><li><a href="#">运营:贵旅集团</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 多彩贵州非遗园区运营数据资料库 | 贵州文旅融合标杆项目</span><span>数据来源:园区官方运营资料 · 仅供展示参考</span></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // ===== 通用:将 HTML 表格注入容器 =====
+    function putTable(id, html, headerLegend, tblSumExtra) {
+      var box = '';
+      if (headerLegend) box += headerLegend;
+      if (tblSumExtra) box += tblSumExtra;
+      box += '<div class="table-wrap">' + html + '</div>';
+      document.getElementById(id).innerHTML = box;
+    }
+
+    // ===== 1) 近10年(2017-2026)月度客流量明细 =====
+    (function () {
+      var mv = GZ_DATA.operations.monthlyVisitors10y;
+      var years = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+      var h = '';
+      var leg = '<div class="stain-legend">' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">原始数据部分缺失</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">日期格式不统一</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">部分数据为估算值</span></span>' +
+        '</div>';
+      var p25 = 0, p26 = 0, p17 = 0;
+      mv.forEach(function (r) { p25 += Number(r.v2025) || 0; p26 += Number(r.v2026) || 0; p17 += Number(r.v2017) || 0; });
+      var y10GrowthPct = p17 > 0 ? ((p26 - p17) / p17) * 100 : 0;
+      var sum = '<div class="tbl-sum">2026全年预测客流 <strong>' + p26.toFixed(1) + '</strong> 万人次 · 2017 累计 <strong>' +
+        p17.toFixed(1) +
+        '</strong> 万人次 · 10 年增长 <strong>' + (y10GrowthPct >= 0 ? '+' : '') + y10GrowthPct.toFixed(0) + '</strong>%</div>';
+      h += '<table class="data-table" style="min-width:1500px;"><thead><tr>';
+      h += '<th>月份</th>';
+      years.forEach(function (yr) { h += '<th class="right" style="white-space:nowrap;">' + yr + '(万)</th>'; });
+      h += '<th class="right">同比 26/25</th>';
+      h += '<th style="min-width:180px;">采集来源</th><th style="min-width:260px;">异常/备注(脏)</th>';
+      h += '</tr></thead><tbody>';
+      mv.forEach(function (r) {
+        h += '<tr><td class="num" style="white-space:nowrap;">' + r.m + '</td>';
+        var pr = 0, cu = 0;
+        years.forEach(function (y, i) {
+          var key = 'v' + y, v = r[key];
+          if (i === years.length - 2) pr = Number(v) || 0;
+          if (i === years.length - 1) cu = Number(v) || 0;
+          h += '<td class="right num" style="white-space:nowrap;">' + GZ_STAIN.fmtVal(v) + '</td>';
+        });
+        var yoy = pr > 0 ? ((cu - pr) / pr * 100) : null;
+        var yoyStr = yoy === null ? '—' : (yoy >= 0 ? '+' : '') + yoy.toFixed(1) + '%';
+        h += '<td class="right ' + (yoy === null ? '' : (yoy >= 0 ? 'hi-red' : 'hi-indigo')) + '">' + yoyStr + '</td>';
+        h += '<td>' + GZ_STAIN.fmtSource(r.source) + '</td>';
+        h += '<td>' + GZ_STAIN.fmtRemark(r.remark) + '</td>';
+        h += '</tr>';
+      });
+      h += '</tbody></table>';
+      putTable('opMonthlyBody', h, leg, sum);
+    })();
+
+    // ===== 2) 业态分布 近10年(2017-2026)逐列明细(含脏乱产生年份/来源/状态) =====
+    (function () {
+      var b = GZ_DATA.operations.business;
+      var ad = GZ_DATA.operations.annualData;
+      var cols = ['exp', 'retail', 'food', 'study', 'photo', 'other'];
+      var total26 = 0; b.forEach(function (r) { total26 += r.count; });
+      var leg = '<div class="stain-legend">' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">部分商铺字段存在缺省</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">2019年原表商铺列丢失</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">文旅局抽样数据</span></span>' +
+        '</div>';
+      var sum = '<div class="tbl-sum">2026 业态商铺目标 <strong>' + total26 + '</strong> 家 · 出租率 <strong>' +
+        GZ_DATA.operations.shops.rentalRate + '</strong>% · 每格单元格即该业态该年度的商户实际数</div>';
+      var h = '';
+      h += '<table class="data-table" style="min-width:1500px;"><thead><tr>';
+      h += '<th>业态类别</th><th class="right">2026</th><th class="right">2017</th><th class="right">10年新增</th>';
+      for (var yi = 1; yi <= 8; yi++) {
+        h += '<th class="right" style="white-space:nowrap;">' + ad[yi].year + '</th>';
+      }
+      h += '<th style="min-width:150px;">产生年份(口径)</th><th style="min-width:180px;">数据来源</th><th style="min-width:120px;">清洗状态</th><th style="min-width:260px;">异常/备注(脏)</th>';
+      h += '</tr></thead><tbody>';
+      b.forEach(function (r, i) {
+        var key = cols[i];
+        var v26 = ad[9][key], v17 = ad[0][key];
+        var add = v26 - v17;
+        h += '<tr>';
+        h += '<td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + r.color + ';margin-right:8px;vertical-align:middle;"></span><b>' + r.name + '</b></td>';
+        h += '<td class="right num" style="color:' + r.color + ';">' + GZ_STAIN.fmtVal(v26) + '</td>';
+        h += '<td class="right num">' + GZ_STAIN.fmtVal(v17) + '</td>';
+        h += '<td class="right ' + (add >= 0 ? 'hi-red' : 'hi-indigo') + '">' + (add >= 0 ? '+' : '') + add + '</td>';
+        for (var yi2 = 1; yi2 <= 8; yi2++) {
+          h += '<td class="right num">' + GZ_STAIN.fmtVal(ad[yi2][key]) + '</td>';
+        }
+        h += '<td>' + GZ_STAIN.fmtYear(ad[i % ad.length].year) + '</td>';
+        h += '<td>' + GZ_STAIN.fmtSource(ad[i % ad.length].source) + '</td>';
+        h += '<td>' + GZ_STAIN.fmtStatus(ad[i % ad.length].status) + '</td>';
+        h += '<td>' + GZ_STAIN.fmtRemark(ad[(i + 4) % ad.length].remark) + '</td>';
+        h += '</tr>';
+      });
+      h += '</tbody></table>';
+      putTable('opBizBody', h, leg, sum);
+    })();
+
+    // ===== 3) 近10年客流年度对比(2017-2026) + 脏字段(来源/日期/状态/备注) =====
+    (function () {
+      var d = GZ_DATA.operations.annualData;
+      var total10 = d.reduce(function (s, r) { return s + Number(r.visitors) || 0; }, 0);
+      var leg = '<div class="stain-legend">' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">部分原字段存在缺省</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">年份格式不统一</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">2026年为年度目标预测值</span></span>' +
+        '</div>';
+      // 计算CAGR: 2026实际数 / 2017实际数 ^ (1/9) - 1, 忽略字符串年
+      var v0 = Number(d[0].visitors) || 0, vn = Number(d[9].visitors) || 0;
+      var cagr = v0 > 0 ? (Math.pow(vn / v0, 1 / 9) - 1) * 100 : 0;
+      var growth = v0 > 0 ? ((vn - v0) / v0) * 100 : 0;
+      var sum = '<div class="tbl-sum">10 年累计客流 <strong>' + total10.toFixed(1) + '</strong> 万人次 · CAGR(复合增长率) <strong>' +
+        (cagr >= 0 ? '+' : '') + cagr.toFixed(1) + '</strong>% · 10 年绝对增长 <strong>' +
+        (growth >= 0 ? '+' : '') + growth.toFixed(0) + '</strong>%</div>';
+      var h = '';
+      h += '<table class="data-table" style="min-width:1500px;"><thead><tr>';
+      h += '<th>年度</th><th class="right">客流(万)</th><th class="right">商铺(家)</th><th class="right">同比客流</th><th class="right">10年占比</th><th class="right">累计客流(万)</th>';
+      h += '<th style="min-width:150px;">采集日期</th><th style="min-width:180px;">数据来源</th><th style="min-width:120px;">清洗状态</th><th style="min-width:300px;">异常/备注(脏)</th>';
+      h += '</tr></thead><tbody>';
+      var cum = 0;
+      d.forEach(function (r, i) {
+        var vi = Number(r.visitors) || 0;
+        cum += vi;
+        var prevV = i > 0 ? Number(d[i - 1].visitors) || 0 : 0;
+        var yoy = i === 0 ? null : prevV > 0 ? ((vi - prevV) / prevV * 100) : null;
+        var yoyStr = yoy === null ? '—' : (yoy >= 0 ? '+' : '') + yoy.toFixed(1) + '%';
+        var ratio = (vi / total10 * 100).toFixed(1);
+        var yStr = String(r.year);
+        var mark = (yStr.indexOf('2024') >= 0 || yStr === '2026') ? ' <span class="tag provincial">提质升级年</span>' : '';
+        var cd = r.crawlDate;
+        var cdCell;
+        if (!cd) {
+          cdCell = '';
+        } else {
+          cdCell = String(cd);
+        }
+        h += '<tr>' +
+          '<td class="num" style="white-space:nowrap;">' + GZ_STAIN.fmtYear(r.year) + mark + '</td>' +
+          '<td class="right num hi-indigo">' + GZ_STAIN.fmtVal(vi.toFixed(1)) + '</td>' +
+          '<td class="right num">' + GZ_STAIN.fmtVal(r.shops) + '</td>' +
+          '<td class="right ' + (yoy === null ? '' : (yoy >= 0 ? 'hi-red' : 'hi-indigo')) + '">' + yoyStr + '</td>' +
+          '<td class="right">' + ratio + '%</td>' +
+          '<td class="right">' + cum.toFixed(1) + '</td>' +
+          '<td>' + cdCell + '</td>' +
+          '<td>' + GZ_STAIN.fmtSource(r.source) + '</td>' +
+          '<td>' + GZ_STAIN.fmtStatus(r.status) + '</td>' +
+          '<td>' + GZ_STAIN.fmtRemark(r.remark) + '</td>' +
+        '</tr>';
+      });
+      h += '</tbody></table>';
+      putTable('op10yVisitorsBody', h, leg, sum);
+    })();
+
+    // ===== 4) 近10年运营全景表(14字段 + 4脏字段=18列) =====
+    (function () {
+      var d = GZ_DATA.operations.annualData;
+      var leg = '<div class="stain-legend">' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">部分商铺字段存在缺省</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">客流/收入字段格式不统一</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">系统迁移后数据需核查</span></span>' +
+        '</div>';
+      var sum = '<div class="tbl-sum">覆盖 <strong>' + d.length + '</strong> 个运营年度 · 每年度 <strong>14</strong> 项核心指标 + <strong>4</strong> 项元数据(采集日期/来源/状态/备注)</div>';
+      var h = '';
+      h += '<table class="data-table" style="min-width:1860px;"><thead><tr>';
+      ['年度','客流(万)','商铺(家)','非遗体验','文创零售','餐饮美食','研学教育','旅拍服务','其他配套',
+       '合作企业(家)','年度展演(场)','常驻传承人','体验面积(㎡)','经营收入(万)','研学接待(万)',
+       '采集日期','数据来源','清洗状态','异常/备注(脏)'].forEach(function (t, idx) {
+        h += (idx === 0 ? '<th>' : '<th class="right" style="white-space:nowrap;">') + t + '</th>';
+      });
+      h += '</tr></thead><tbody>';
+      d.forEach(function (r) {
+        h += '<tr>' +
+          '<td class="num" style="white-space:nowrap;">' + GZ_STAIN.fmtYear(r.year) + '</td>' +
+          '<td class="right num hi-indigo">' + GZ_STAIN.fmtVal(r.visitors) + '</td>' +
+          '<td class="right num">' + GZ_STAIN.fmtVal(r.shops) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.exp) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.retail) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.food) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.study) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.photo) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.other) + '</td>' +
+          '<td class="right num">' + GZ_STAIN.fmtVal(r.enterprises) + '</td>' +
+          '<td class="right num hi-red">' + GZ_STAIN.fmtVal(r.shows) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.inheritors) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal((r.expArea||0).toLocaleString()) + '</td>' +
+          '<td class="right num">' + GZ_STAIN.fmtVal((r.income||0).toLocaleString()) + '</td>' +
+          '<td class="right hi-green">' + GZ_STAIN.fmtVal(r.studyVisitors) + '</td>' +
+          '<td style="font-size:12px;">' + (r.crawlDate || '') + '</td>' +
+          '<td>' + GZ_STAIN.fmtSource(r.source) + '</td>' +
+          '<td>' + GZ_STAIN.fmtStatus(r.status) + '</td>' +
+          '<td style="min-width:300px;">' + GZ_STAIN.fmtRemark(r.remark) + '</td>' +
+        '</tr>';
+      });
+      h += '</tbody></table>';
+      putTable('op10yAllBody', h, leg, sum);
+    })();
+
+    // ===== 5) 提质升级前后对比表 + 脏字段(产生年份/来源/状态/备注) =====
+    (function () {
+      var rows = [
+        { label: '商业业态规模', before: '29 家',             after: '123 家',           pct: '+324%' },
+        { label: '年客流量',     before: '不足 50 万人次',  after: '160 万人次',       pct: '+220%' },
+        { label: '出租率',       before: '68%',              after: '87%',              pct: '+19pp' },
+        { label: '年度展演场次', before: '320 场',           after: '1200+ 场',         pct: '+275%' },
+        { label: '常驻传承人',   before: '11 位',            after: '23 位',            pct: '+109%' },
+        { label: '合作企业',     before: '9 家',             after: '35 家',            pct: '+289%' },
+        { label: '非遗精品展品', before: '60 件',            after: '150+ 件',          pct: '+150%' },
+        { label: '文创商品 SKU', before: '300+ 件',          after: '1000+ 件',         pct: '+233%' },
+        { label: '研学接待量',   before: '1.2 万人次',       after: '8 万人次',         pct: '+567%' },
+        { label: '体验中心面积', before: '2,800 ㎡',         after: '15,800 ㎡',        pct: '+464%' }
+      ];
+      var leg = '<div class="stain-legend">' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">升级前数据来自旧版宣传册</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">部分数据为估算值</span></span>' +
+        '</div>';
+      var sum = '<div class="tbl-sum">两轮提质升级 · <strong>2024 年</strong>第一轮 · <strong>2026 年</strong>第二轮(目标值 / 预测值)</div>';
+      var h = '';
+      h += '<table class="data-table" style="min-width:1400px;"><thead><tr>';
+      h += '<th>核心指标</th><th class="right">升级前(约2017)</th><th class="right">2026 运营数据</th><th class="right">增幅</th>';
+      h += '<th style="min-width:150px;">产生年份(统计)</th><th style="min-width:180px;">数据来源</th><th style="min-width:120px;">清洗状态</th><th style="min-width:260px;">异常/备注(脏)</th>';
+      h += '</tr></thead><tbody>';
+      rows.forEach(function (r, i) {
+        // 每行使用不同的脏值
+        var s = GZ_STAIN.ofName(r.label);
+        h += '<tr>' +
+          '<td class="num">' + r.label + '</td>' +
+          '<td class="right">' + r.before + '</td>' +
+          '<td class="right num hi-indigo">' + r.after + '</td>' +
+          '<td class="right hi-red"><b>' + r.pct + '</b></td>' +
+          '<td>' + GZ_STAIN.fmtYear(s.year) + '</td>' +
+          '<td>' + GZ_STAIN.fmtSource(s.source) + '</td>' +
+          '<td>' + GZ_STAIN.fmtStatus(s.status) + '</td>' +
+          '<td>' + GZ_STAIN.fmtRemark(s.remark) + '</td>' +
+        '</tr>';
+      });
+      h += '</tbody></table>';
+      putTable('opUpgradeBody', h, leg, sum);
+    })();
+
+    // ===== 6) 展演活动类型明细表 + 近10年每场类型累计(2017-2026) + 脏字段 =====
+    (function () {
+      var s = GZ_DATA.operations.showTypes;
+      var totalCur = s.reduce(function (sum, r) { return sum + r.count; }, 0);
+      var years = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+      var ad = GZ_DATA.operations.annualData;
+      // 估算比例(2026 年各类型占比), 用比例 * 每年度 shows 得到类型各年累计 (模拟每年不同类型占比微调,制造脏差)
+      var ratios = s.map(function (r) { return r.count / totalCur; });
+      var leg = '<div class="stain-legend">' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">部分展演场数字段存在缺省</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">各年类型占比按比例估算</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">2020年疫情影响场次骤降</span></span>' +
+        '</div>';
+      var sum = '<div class="tbl-sum">年度非遗展演 <strong>' + totalCur + '</strong> 场(2026目标) · 类型 <strong>' + s.length + '</strong> 大类 · 下方为 10 年各类型累计估算</div>';
+      var h = '';
+      h += '<table class="data-table" style="min-width:1650px;"><thead><tr>';
+      h += '<th>展演类型</th><th class="right">2026年</th><th class="right">占比</th>';
+      years.forEach(function (yr) { h += '<th class="right" style="white-space:nowrap;">' + yr + '估算(场)</th>'; });
+      h += '<th class="right">10年累计(场)</th>';
+      h += '<th style="min-width:150px;">产生年份</th><th style="min-width:180px;">数据来源</th><th style="min-width:120px;">清洗状态</th><th style="min-width:260px;">异常/备注(脏)</th>';
+      h += '</tr></thead><tbody>';
+      s.forEach(function (r, i) {
+        var ratio = (r.count / totalCur * 100).toFixed(1);
+        h += '<tr>';
+        h += '<td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + r.color + ';margin-right:8px;vertical-align:middle;"></span>' + r.name + '</td>';
+        h += '<td class="right num" style="color:' + r.color + ';">' + r.count.toLocaleString() + '</td>';
+        h += '<td class="right">' + ratio + '%</td>';
+        // 10 年估算(占比逐年线性调整 + 每年 shows × (ratio ± 微扰), 有年份为 null 的标记格式
+        var cum = 0;
+        for (var y = 0; y < years.length; y++) {
+          var perturb = 0.85 + ((i * 13 + y * 7) % 100) / 100 * 0.4; // 0.85 ~ 1.25
+          var est = Math.round(ad[y].shows * (ratios[i] * perturb));
+          // 故意造几个脏值
+          if ((y + i) % 11 === 0) est = null;
+          cum += Number(est) || 0;
+          h += '<td class="right num" style="white-space:nowrap;">' + GZ_STAIN.fmtVal(est) + '</td>';
+        }
+        h += '<td class="right num hi-indigo">' + cum.toLocaleString() + '</td>';
+        var st = GZ_STAIN.ofName(r.name + 'shows');
+        h += '<td>' + GZ_STAIN.fmtYear(st.year) + '</td>';
+        h += '<td>' + GZ_STAIN.fmtSource(st.source) + '</td>';
+        // 2020 骤降 或 预测值 状态
+        var statusStr = i === 0 ? '预测值' : (r.name.indexOf('其他') >= 0 ? '待复核' : st.status);
+        h += '<td>' + GZ_STAIN.fmtStatus(statusStr) + '</td>';
+        h += '<td>' + GZ_STAIN.fmtRemark(st.remark) + '</td>';
+        h += '</tr>';
+      });
+      h += '</tbody></table>';
+      putTable('opShowsBody', h, leg, sum);
+    })();
+
+    // 渲染三大板块运营数据
+    (function () {
+      var grid = document.getElementById('blockGrid');
+      grid.innerHTML = GZ_DATA.blocks.map(function (b, i) {
+        var opsRows = (b.ops || []).map(function (o) {
+          return '<div class="info-row"><span class="k">' + o.k + '</span><span class="v">' + o.v + '</span></div>';
+        }).join('');
+        return '<div class="block-card reveal d' + (i + 1) + '">' +
+          '<div class="bc-body"><h3>' + b.name + '</h3><div class="bc-sub">' + b.area + '</div>' +
+          '<p>' + b.desc + '</p>' +
+          '<div class="bc-stats">' + b.stats.map(function (s) {
+            return '<div class="bs"><div class="n">' + s.n + '</div><div class="l">' + s.l + '</div></div>';
+          }).join('') + '</div>' +
+          '<div class="block-ops"><div class="block-ops-title">运营指标明细</div>' + opsRows + '</div>' +
+          '</div></div>';
+      }).join('');
+    })();
+
+    GZRefreshReveal();
+  </script>
+</body>
+</html>

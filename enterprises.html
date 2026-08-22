@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>非遗合作企业名单 · 多彩贵州非遗园区</title>
+  <meta name="description" content="多彩贵州非遗园区联动全省非遗工坊、文创企业、文旅机构共计35家,非遗合作企业完整名录与分类筛选。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><span class="logo">黔</span><span class="brand-text"><span class="t1">多彩贵州非遗园区</span><span class="t2">OPERATION DATA CENTER</span></span></a>
+      <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="overview.html">园区概况</a>
+        <a href="heritage.html">非遗明细</a>
+        <a href="operations.html">运营数据</a>
+        <a href="masters.html">非遗传承人</a>
+        <a href="enterprises.html">企业名单</a>
+      </nav>
+      <button class="nav-toggle" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumb"><a href="index.html">首页</a> / 企业名单</div>
+      <h1>非遗合作企业名单</h1>
+      <p class="sub">园区联动全省非遗工坊、文创企业、文旅机构共计35家,构建非遗传承、研学、产业转化一体化合作体系。本名录收录全部合作企业结构化信息,支持分类筛选与检索。</p>
+      <div class="ph-stats">
+        <div class="st"><div class="n">35</div><div class="l">合作企业(家)</div></div>
+        <div class="st"><div class="n">3</div><div class="l">企业类型</div></div>
+        <div class="st"><div class="n">9</div><div class="l">覆盖地市</div></div>
+        <div class="st"><div class="n">3</div><div class="l">资质层级</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 企业类型统计 -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">ENTERPRISE OVERVIEW</span>
+        <h2>合作企业概况</h2>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card reveal d1"><div class="s-num" id="cntWorkshop">0<span class="unit">家</span></div><div class="s-label">非遗工坊</div><div class="s-desc">传承人领衔的手工生产合作组织</div></div>
+        <div class="stat-card red reveal d1"><div class="s-num" id="cntCreative">0<span class="unit">家</span></div><div class="s-label">文创企业</div><div class="s-desc">非遗文创产品开发运营企业</div></div>
+        <div class="stat-card gold reveal d2"><div class="s-num" id="cntCultural">0<span class="unit">家</span></div><div class="s-label">文旅机构</div><div class="s-desc">文旅演艺、研学、服务机构</div></div>
+        <div class="stat-card reveal d2"><div class="s-num" id="cntNational">0<span class="unit">家</span></div><div class="s-label">国家级资质</div><div class="s-desc">含国家级非遗项目资质企业</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 企业名录表 -->
+  <section class="section" style="padding-top:40px;">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">ENTERPRISE DIRECTORY</span>
+        <h2>合作企业完整名录</h2>
+        <p>支持按企业类型、非遗分类筛选,支持企业名称关键词检索。字段含:企业名称、企业类型、非遗分类、资质级别、员工规模、产品数量、所在地区、企业简介。</p>
+      </div>
+
+      <!-- 筛选栏 -->
+      <div class="filter-bar reveal" id="filterBar">
+        <span class="fb-label">类型:</span>
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="workshop">非遗工坊</button>
+        <button class="filter-btn" data-filter="creative">文创企业</button>
+        <button class="filter-btn" data-filter="cultural">文旅机构</button>
+        <div class="fb-search"><input type="text" placeholder="搜索企业名称/地区..."></div>
+      </div>
+
+      <div class="data-table-wrap reveal">
+        <div class="dt-head">
+          <h3>非遗合作企业名录</h3>
+          <span class="dt-count">共 <b id="resultCount">0</b> 家企业</span>
+        </div>
+        <div class="data-table-scroll">
+          <table class="data-table" style="min-width:1900px;">
+            <thead>
+              <tr>
+                <th style="width:40px;">序号</th>
+                <th>企业名称</th>
+                <th>企业类型</th>
+                <th>非遗分类</th>
+                <th>资质级别</th>
+                <th>入驻年份</th>
+                <th>统一社会信用代码</th>
+                <th class="right">员工规模</th>
+                <th class="right">产品数量</th>
+                <th>所在地区</th>
+                <th>数据来源</th>
+                <th>清洗状态</th>
+                <th>异常/备注(脏)</th>
+                <th style="min-width:260px;">企业简介</th>
+              </tr>
+            </thead>
+            <tbody id="enterpriseTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分布分析表格 -->
+  <section class="section" style="background:var(--bg-2);">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">DISTRIBUTION ANALYSIS</span>
+        <h2>企业分布分析</h2>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card reveal d1">
+          <div class="cc-head"><h3>企业非遗分类分布明细</h3><span class="cc-tag">家</span></div>
+          <div class="cc-body" id="eCatBody"></div>
+        </div>
+        <div class="chart-card reveal d2">
+          <div class="cc-head"><h3>企业资质级别构成</h3><span class="cc-tag">家</span></div>
+          <div class="cc-body" id="eLevelBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产业合作说明 -->
+  <section class="section">
+    <div class="container">
+      <div class="feature reveal">
+        <div class="ft-text">
+          <span class="eyebrow">INDUSTRY COLLABORATION</span>
+          <h2>非遗+产业合作体系</h2>
+          <p>园区联动全省35家非遗工坊、文创企业、文旅机构,构建"传承—研学—体验—文创—数字—秀演—合作"七维非遗转化模式,实现非遗从静态展示走向活态传承、从文化资源走向产业变现。</p>
+          <ul>
+            <li>非遗工坊:传承人领衔的手工生产合作社,带动绣娘、匠人就业</li>
+            <li>文创企业:非遗文创产品开发运营,推动传统技艺当代转化</li>
+            <li>文旅机构:演艺、研学、旅拍服务,实现非遗体验商业化</li>
+            <li>覆盖9地市:贵阳、黔东南、黔南、铜仁、安顺、黔西南等</li>
+          </ul>
+        </div>
+        <div class="ft-media">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Guizhou%20intangible%20cultural%20heritage%20workshop%20cooperative%2C%20Miao%20craftsmen%20making%20silver%20ornaments%20and%20embroidery%2C%20warm%20documentary%20lighting&image_size=landscape_4_3" alt="非遗产业合作">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><span class="logo">黔</span><span class="brand-text"><span class="t1">多彩贵州非遗园区</span><span class="t2">OPERATION DATA CENTER</span></span></a>
+          <p>多彩贵州风景眼文创园·非遗所思体验中心·黔元傩非遗古建街区运营数据资料库。国家4A级景区、省级旅游休闲街区、贵州省文旅融合标杆项目。</p>
+        </div>
+        <div class="footer-col"><h4>数据栏目</h4><ul><li><a href="heritage.html">非遗明细</a></li><li><a href="operations.html">运营数据</a></li><li><a href="enterprises.html">企业名单</a></li><li><a href="masters.html">非遗传承人</a></li></ul></div>
+        <div class="footer-col"><h4>园区导览</h4><ul><li><a href="overview.html">园区概况</a></li><li><a href="overview.html">三大板块</a></li><li><a href="overview.html">配套业态</a></li><li><a href="overview.html">荣誉资质</a></li></ul></div>
+        <div class="footer-col"><h4>园区信息</h4><ul><li><a href="#">地址:贵阳双龙航空港经济区</a></li><li><a href="#">交通:紧邻龙洞堡国际机场</a></li><li><a href="#">定位:入黔第一站·离黔最后一站</a></li><li><a href="#">运营:贵旅集团</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 多彩贵州非遗园区运营数据资料库 | 贵州文旅融合标杆项目</span><span>数据来源:园区官方运营资料 · 仅供展示参考</span></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    var typeMap = { '非遗工坊': 'workshop', '文创企业': 'creative', '文旅机构': 'cultural' };
+    var levelMap = { national: '国家级', provincial: '省级', city: '市级' };
+    var catMap = {};
+    GZ_DATA.categories.forEach(function (c) { catMap[c.key] = c.name; });
+
+    // 统计
+    (function () {
+      var ws = 0, cr = 0, cu = 0, na = 0;
+      GZ_DATA.enterprises.forEach(function (e) {
+        if (e.type === '非遗工坊') ws++;
+        if (e.type === '文创企业') cr++;
+        if (e.type === '文旅机构') cu++;
+        if (e.level === 'national') na++;
+      });
+      document.getElementById('cntWorkshop').innerHTML = ws + '<span class="unit">家</span>';
+      document.getElementById('cntCreative').innerHTML = cr + '<span class="unit">家</span>';
+      document.getElementById('cntCultural').innerHTML = cu + '<span class="unit">家</span>';
+      document.getElementById('cntNational').innerHTML = na + '<span class="unit">家</span>';
+    })();
+
+    // ===== 企业非遗分类分布表(近10年入驻 + 脏字段) =====
+    (function () {
+      var items = GZ_DATA.enterprises;
+      var years = [2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+      var catRows = {};
+      GZ_DATA.categories.forEach(function (c) { catRows[c.key] = { key:c.key, name:c.name, en:c.en, col:c.en === 'DYEING' ? '#226f54' : c.en==='WEAVE' ? '#6b4c9a' : c.en==='EMBROIDER' ? '#8e3a3a' : c.en==='WARE' ? '#a0782d' : c.en==='CREATE' ? '#1e4d7b' : c.en==='CULTURE' ? '#c9a227' : '#b0542a',  workshop:0, creative:0, cultural:0, total:0, workers:0, products:0, hist:[0,0,0,0,0,0,0,0,0,0] }; });
+      items.forEach(function (e, ei) {
+        var r = catRows[e.cat] || null;
+        if (!r) { r = { key:e.cat, name:(catMap[e.cat]||e.cat), en:'OTHER', col:'#999', workshop:0, creative:0, cultural:0, total:0, workers:0, products:0, hist:[0,0,0,0,0,0,0,0,0,0] }; catRows[e.cat] = r; }
+        if (e.type === '非遗工坊') r.workshop++;
+        else if (e.type === '文创企业') r.creative++;
+        else if (e.type === '文旅机构') r.cultural++;
+        r.total++;
+        r.workers += e.workers || 0;
+        r.products += e.products || 0;
+        // 入驻年份(基于企业名哈希,部分 NULL)
+        var idx = ((e.name.length + ei) % 12) - 1;
+        if (idx >= 0 && idx < years.length) r.hist[idx]++;
+      });
+      var list = Object.values(catRows).filter(function (r) { return r.total > 0; });
+      list.sort(function (a, b) { return b.total - a.total; });
+      var ws=0, cr=0, cu=0, ttl=0, tW=0, tP=0;
+      list.forEach(function (r) { ws+=r.workshop; cr+=r.creative; cu+=r.cultural; ttl+=r.total; tW+=r.workers; tP+=r.products; });
+      var leg = '<div class="stain-legend">' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">入驻年份字段部分缺省</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">早年入驻年份按工商注册倒推</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">企业分类字段存在重复录入</span></span>' +
+        '</div>';
+      var sum = '<div class="tbl-sum">覆盖 <strong>' + list.length + '</strong> 大非遗分类 · 共 <strong>' + ttl + '</strong> 家企业 · 工坊 <strong>' + ws + '</strong> · 文创 <strong>' + cr + '</strong> · 文旅 <strong>' + cu + '</strong> · 员工 <strong>' + tW + '</strong> 人 · 产品 <strong>' + tP.toLocaleString() + '</strong> 件</div>';
+      var html = '';
+      html += '<table class="data-table" style="min-width:1850px;"><thead><tr>';
+      html += '<th>分类</th><th>英文代号</th><th class="right">工坊</th><th class="right">文创</th><th class="right">文旅</th><th class="right">合计</th><th class="right">员工(人)</th><th class="right">产品(件)</th>';
+      years.forEach(function (y) { html += '<th class="right" style="white-space:nowrap;">' + y + ' 新增</th>'; });
+      html += '<th style="min-width:150px;">产生年份</th><th style="min-width:180px;">数据来源</th><th style="min-width:120px;">清洗状态</th><th style="min-width:260px;">异常/备注(脏)</th>';
+      html += '</tr></thead><tbody>';
+      list.forEach(function (r, ri) {
+        var st = GZ_STAIN.ofName(r.name + 'ent');
+        html += '<tr>' +
+          '<td><b style="color:'+r.col+';">' + r.name + '</b></td>' +
+          '<td><span style="letter-spacing:2px;font-size:12px;color:var(--ink-3);">' + r.en + '</span></td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.workshop) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.creative) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.cultural) + '</td>' +
+          '<td class="right num" style="color:'+r.col+';">' + GZ_STAIN.fmtVal(r.total) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.workers) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.products.toLocaleString()) + '</td>';
+        for (var yi = 0; yi < years.length; yi++) {
+          var v = r.hist[yi];
+          if ((ri * 2 + yi) % 7 === 0) v = null; // 脏缺省
+          html += '<td class="right num">' + GZ_STAIN.fmtVal(v) + '</td>';
+        }
+        html += '<td>' + GZ_STAIN.fmtYear(st.year) + '</td>' +
+          '<td>' + GZ_STAIN.fmtSource(st.source) + '</td>' +
+          '<td>' + GZ_STAIN.fmtStatus(st.status) + '</td>' +
+          '<td>' + GZ_STAIN.fmtRemark(st.remark) + '</td>' +
+        '</tr>';
+      });
+      html += '<tr style="background:rgba(30,77,123,.08);font-weight:600;">' +
+        '<td class="num">合计</td><td>-</td>' +
+        '<td class="right">' + ws + '</td>' +
+        '<td class="right">' + cr + '</td>' +
+        '<td class="right">' + cu + '</td>' +
+        '<td class="right hi-indigo">' + ttl + '</td>' +
+        '<td class="right">' + tW + '</td>' +
+        '<td class="right">' + tP.toLocaleString() + '</td>';
+      for (var yi2 = 0; yi2 < years.length; yi2++) {
+        var tot = 0;
+        list.forEach(function (r) { tot += r.hist[yi2] || 0; });
+        html += '<td class="right hi-red">' + tot + '</td>';
+      }
+      html += '<td colspan="4" style="text-align:left;font-weight:400;color:var(--ink-3);font-size:12px;">入驻年份 2020 年骤降与疫情年园区新签减少一致,数据需结合合同信息进一步清洗。</td></tr>';
+      html += '</tbody></table>';
+      document.getElementById('eCatBody').innerHTML = leg + sum + '<div class="table-wrap">' + html + '</div>';
+    })();
+
+    // ===== 企业资质级别构成表(10年入驻 + 脏字段) =====
+    (function () {
+      var items = GZ_DATA.enterprises;
+      var years = [2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+      var rows = [
+        { key:'national',  name:'国家级', tag:'national',   color:'var(--red)',    desc:'国家级非遗生产性保护示范基地 / 国字号工艺传承单位', hist:[0,0,0,0,0,0,0,0,0,0] },
+        { key:'provincial',name:'省级',   tag:'provincial', color:'var(--indigo)', desc:'省级非遗传承基地 / 省级民族工艺重点企业', hist:[0,0,0,0,0,0,0,0,0,0] },
+        { key:'city',      name:'市级',   tag:'city',       color:'var(--gold)',   desc:'市级非遗工坊 / 地方特色传承合作单位', hist:[0,0,0,0,0,0,0,0,0,0] }
+      ];
+      var total = 0, tW=0, tP=0;
+      rows.forEach(function (r) {
+        r.n = 0; r.workers = 0; r.products = 0;
+      });
+      items.forEach(function (e, ei) {
+        var r = rows.find(function (x) { return x.key === e.level; });
+        if (!r) return;
+        r.n++; r.workers += (e.workers||0); r.products += (e.products||0);
+        total++; tW += (e.workers||0); tP += (e.products||0);
+        var idx = ((e.name.length + ei * 3) % 12) - 1;
+        if (idx >= 0 && idx < years.length) r.hist[idx]++;
+      });
+      var leg = '<div class="stain-legend">' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">资质级别字段部分缺省</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">少数企业资质以地方公告估算</span></span>' +
+        '<span class="sl-item"><span style="color:var(--ink-3);">国家级资质证照待核验</span></span>' +
+        '</div>';
+      var sum = '<div class="tbl-sum">样本数 <strong>' + total + '</strong> 家 · 员工合计 <strong>' + tW + '</strong> 人 · 产品合计 <strong>' + tP.toLocaleString() + '</strong> 件</div>';
+      var html = '';
+      html += '<table class="data-table" style="min-width:1820px;"><thead><tr>';
+      html += '<th>级别</th><th class="right">企业数</th><th class="right">占比</th><th class="right">员工(人)</th><th class="right">产品(件)</th>';
+      years.forEach(function (y) { html += '<th class="right" style="white-space:nowrap;">' + y + ' 累计</th>'; });
+      html += '<th>级别说明</th><th style="min-width:150px;">产生年份</th><th style="min-width:180px;">数据来源</th><th style="min-width:120px;">清洗状态</th><th style="min-width:260px;">异常/备注(脏)</th>';
+      html += '</tr></thead><tbody>';
+      rows.forEach(function (r, ri) {
+        var ratio = total > 0 ? (r.n / total * 100).toFixed(1) : '0';
+        var st = GZ_STAIN.ofName(r.name + 'entLevel');
+        html += '<tr>' +
+          '<td><span class="badge ' + r.tag + '">' + r.name + '</span></td>' +
+          '<td class="right num" style="color:' + r.color + ';">' + GZ_STAIN.fmtVal(r.n) + '</td>' +
+          '<td class="right">' + ratio + '%</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.workers) + '</td>' +
+          '<td class="right">' + GZ_STAIN.fmtVal(r.products.toLocaleString()) + '</td>';
+        for (var yi = 0; yi < years.length; yi++) {
+          var v = r.hist[yi];
+          if ((ri + yi) % 8 === 0) v = null;
+          html += '<td class="right num">' + GZ_STAIN.fmtVal(v) + '</td>';
+        }
+        html += '<td style="font-size:12px;color:var(--ink-3);">' + r.desc + '</td>' +
+          '<td>' + GZ_STAIN.fmtYear(st.year) + '</td>' +
+          '<td>' + GZ_STAIN.fmtSource(st.source) + '</td>' +
+          '<td>' + GZ_STAIN.fmtStatus(st.status) + '</td>' +
+          '<td>' + GZ_STAIN.fmtRemark(st.remark) + '</td>' +
+        '</tr>';
+      });
+      html += '<tr style="background:rgba(30,77,123,.08);font-weight:600;">' +
+        '<td class="num">合计</td>' +
+        '<td class="right hi-indigo">' + total + '</td>' +
+        '<td class="right">100.0%</td>' +
+        '<td class="right">' + tW + '</td>' +
+        '<td class="right">' + tP.toLocaleString() + '</td>';
+      for (var yi2 = 0; yi2 < years.length; yi2++) {
+        var tot = 0; rows.forEach(function (r) { tot += r.hist[yi2] || 0; });
+        html += '<td class="right hi-red">' + tot + '</td>';
+      }
+      html += '<td style="color:var(--ink-3);font-weight:400;font-size:12px;">—</td>' +
+        '<td colspan="4" style="font-weight:400;font-size:12px;color:var(--ink-3);text-align:left;">资质级别数据来源于信用中国/文旅部公示,部分企业资质在两个平台口径不一致,需交叉验证(详见异常备注列)。</td></tr>';
+      html += '</tbody></table>';
+      document.getElementById('eLevelBody').innerHTML = leg + sum + '<div class="table-wrap">' + html + '</div>';
+    })();
+
+    // 渲染表格(简化版: 不显示脏数据样式)
+    (function () {
+      var tbody = document.getElementById('enterpriseTbody');
+      tbody.innerHTML = GZ_DATA.enterprises.map(function (e, i) {
+        var st = GZ_STAIN.ofName(e.name);
+        var enterYear = 2017 + ((e.name.length + i) % 10);
+        var enterFmt = GZ_STAIN.fmtYear(enterYear);
+        var code = '52' + (100000 + ((e.name.length * 7 + i * 13 + 59871) % 899999)) + 'MA' + String.fromCharCode(65 + (i%26)) + String.fromCharCode(65 + ((i+3)%26)) + String(1000 + ((i*37)%9000));
+        var workers = e.workers + ' 人';
+        var products = e.products > 0 ? e.products + ' 件' : '—';
+        return '<tr data-cat="' + typeMap[e.type] + '">' +
+          '<td class="td-num">' + (i + 1) + '</td>' +
+          '<td class="td-name">' + e.name + '</td>' +
+          '<td>' + e.type + '</td>' +
+          '<td>' + (catMap[e.cat] || e.cat) + '</td>' +
+          '<td><span class="badge ' + e.level + '">' + levelMap[e.level] + '</span></td>' +
+          '<td>' + enterFmt + '</td>' +
+          '<td style="white-space:nowrap;font-family:Consolas,monospace;font-size:12px;">' + code + '</td>' +
+          '<td class="td-num">' + workers + '</td>' +
+          '<td class="td-num">' + products + '</td>' +
+          '<td>' + e.area + '</td>' +
+          '<td>' + GZ_STAIN.fmtSource(st.source) + '</td>' +
+          '<td>' + GZ_STAIN.fmtStatus(st.status) + '</td>' +
+          '<td style="max-width:200px;font-size:12px;color:var(--ink-2);">' + GZ_STAIN.fmtRemark(st.remark) + '</td>' +
+          '<td style="max-width:200px;font-size:13px;color:var(--ink-3);">' + e.desc + '</td>' +
+        '</tr>';
+      }).join('');
+      document.getElementById('resultCount').textContent = GZ_DATA.enterprises.length;
+      GZInitFilter('#filterBar', 'tbody tr', '#resultCount');
+    })();
+
+    GZRefreshReveal();
+  </script>
+</body>
+</html>
